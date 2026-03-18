@@ -1,4 +1,4 @@
-# LaTeX Tutorial for Beginners
+# A One-Hour LaTeX Tutorial for Beginners
 
 This tutorial is designed in the spirit of Overleaf’s *Learn LaTeX in 30 minutes*, but expanded to fill a **one-hour hands-on session**. It starts with the smallest working document and grows it step by step into a short academic article containing a title, authors, abstract, sections, a subsection, citations, an equation, a table, and a figure.
 
@@ -17,7 +17,10 @@ By the end of this tutorial, students should be able to:
 - insert references from a `.bib` file and cite them;
 - write equations;
 - create a basic table;
-- insert an image with a caption and label.
+- insert an image with a caption and label;
+- align figures in different ways and understand common placement choices;
+- write a slightly more advanced multi-line equation;
+- finish the paper with a short conclusion section.
 
 ---
 
@@ -47,8 +50,8 @@ Insert inline and display mathematics.
 ### 48–54 min: Tables
 Create a simple academic table.
 
-### 54–60 min: Figures and recap
-Insert a figure, caption, label, and cross-reference. Summarise the workflow.
+### 54–60 min: Figures, alignment, and conclusion
+Insert a figure, experiment with alignment choices, add a short conclusion, and summarise the workflow.
 
 ---
 
@@ -336,9 +339,9 @@ Explain that the `.tex` file contains the **citation commands**, but the `.bib` 
 
 ---
 
-## 10. Step 8 — Add inline and display mathematics
+## 10. Step 8 — Add inline, display, and multi-line mathematics
 
-Now insert an equation inside the Methodology section:
+Now insert equations inside the Methodology section. Start with a simple weighted score, then extend it to a more expressive example:
 
 ```latex
 \section{Methodology}
@@ -352,11 +355,26 @@ S = 0.4C + 0.2Q + 0.4A
 
 where $S$ is the overall score, $C$ is coursework, $Q$ is quiz performance,
 and $A$ is attendance-based engagement.
+
+A more advanced formulation can be typeset using the `align` environment:
+
+\begin{align}
+\hat{y} &= \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 \\
+         &\quad + \beta_4 x_1x_2 + \varepsilon
+\end{align}
+
+Here, $\hat{y}$ is the predicted outcome, the $\beta_i$ terms are model coefficients,
+and $\varepsilon$ is the residual error term.
 ```
 
 ### Explanation
 - `$ ... $` is used for inline maths.
 - `equation` is used for a numbered displayed equation.
+- `align` is useful when an equation is long and should be broken across multiple aligned lines.
+- The `&` symbol marks the alignment point, and `\\` starts a new line.
+
+### Teaching point
+This is a good place to explain that LaTeX is especially strong when equations become too complex for a normal word processor.
 
 ### Optional advanced note
 If your class or package setup includes `upmath`, symbols such as `\umu` can be useful in scientific writing where upright units are preferred.
@@ -400,37 +418,74 @@ This is the ideal place to explain why manual numbering is a bad habit. LaTeX ma
 
 ---
 
-## 12. Step 10 — Add a figure
+## 12. Step 10 — Add a figure and experiment with alignment
 
 Place an image file such as `example-image-a` or your own image in the project folder. If learners do not yet have an image, Overleaf often supports demo images from example packages, or you can ask them to upload a simple PNG.
 
-Example code:
+Start with a centred figure:
 
 ```latex
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.6\textwidth]{example-image-a}
-\caption{An example figure included in the document}
-\label{fig:example}
+\caption{A centred example figure}
+\label{fig:example-centred}
 \end{figure}
 ```
 
-Then cite it in the text:
+Then refer to it in the text:
 
 ```latex
-Figure~\ref{fig:example} shows how an image can be inserted, captioned, and referenced.
+Figure~\ref{fig:example-centred} shows a centred image with a caption and label.
+```
+
+You can also experiment with left and right alignment by using `\raggedright` or `\raggedleft` inside the figure environment:
+
+```latex
+\begin{figure}[h]
+\raggedright
+\includegraphics[width=0.45\textwidth]{example-image-a}
+\caption{A left-aligned example figure}
+\label{fig:left}
+\end{figure}
+
+\begin{figure}[h]
+\raggedleft
+\includegraphics[width=0.45\textwidth]{example-image-a}
+\caption{A right-aligned example figure}
+\label{fig:right}
+\end{figure}
 ```
 
 ### Explanation
 - `\includegraphics` is provided by the `graphicx` package.
 - `width=0.6\textwidth` scales the image to 60% of the text width.
+- `\centering`, `\raggedright`, and `\raggedleft` control horizontal alignment inside the figure environment.
+- Figure placement options such as `[h]`, `[t]`, and `[b]` suggest where LaTeX may place the figure.
 
 ### Teaching point
-Explain the workflow clearly: upload the image, insert the command, caption it, and reference it.
+Explain the workflow clearly: upload the image, insert the command, caption it, reference it, and try different alignment commands to see how the layout changes.
 
 ---
 
-## 13. Step 11 — A complete version bringing everything together
+## 13. Step 11 — Add a short conclusion
+
+Conclude the mini paper with a brief closing section:
+
+```latex
+\section{Conclusion}
+This tutorial demonstrated how a LaTeX document can grow from a minimal file into a short academic paper.
+By adding structure, citations, equations, tables, and figures step by step, learners can develop confidence
+in both the syntax and the workflow. Once these core ideas are understood, more specialised templates become
+much easier to approach.
+```
+
+### Teaching point
+This is a useful moment to reinforce that academic writing should not stop abruptly after the last figure or table. A conclusion helps the document feel complete.
+
+---
+
+## 14. Step 12 — A complete version bringing everything together
 
 Below is a full example that combines all the tutorial stages into one working file.
 
@@ -475,6 +530,15 @@ S = 0.4C + 0.2Q + 0.4A
 
 where $S$ is the final score, $C$ is coursework, $Q$ is quiz performance, and $A$ is attendance.
 
+A more advanced example can also be included:
+
+\begin{align}
+\hat{y} &= \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 \\
+         &\quad + \beta_4 x_1x_2 + \varepsilon
+\end{align}
+
+This format is useful when an expression becomes too long for a single line.
+
 \subsection{Dataset}
 For demonstration purposes, we assume a small dataset containing attendance, coursework,
 and final grades. Table~\ref{tab:dataset} summarises the fictional student groups used in this example.
@@ -494,14 +558,29 @@ Group C & 93 & 79 & 82 \\
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:example} shows an example image inserted into the document.
+Figure~\ref{fig:example} shows a centred image inserted into the document.
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.6\textwidth]{example-image-a}
-\caption{An example figure included in the document}
+\caption{A centred example figure included in the document}
 \label{fig:example}
 \end{figure}
+
+A left-aligned alternative is shown in Figure~\ref{fig:left-example}.
+
+\begin{figure}[h]
+\raggedright
+\includegraphics[width=0.45\textwidth]{example-image-a}
+\caption{A left-aligned example figure}
+\label{fig:left-example}
+\end{figure}
+
+\section{Conclusion}
+This tutorial demonstrated how a LaTeX document can grow from a minimal file into a short academic paper.
+By adding structure, citations, equations, tables, and figures step by step, learners can develop confidence
+in both the syntax and the workflow. Once these core ideas are understood, more specialised templates become
+much easier to approach.
 
 \bibliographystyle{plain}
 \bibliography{references}
@@ -511,7 +590,7 @@ Figure~\ref{fig:example} shows an example image inserted into the document.
 
 ---
 
-## 14. Common beginner mistakes to mention in the tutorial
+## 15. Common beginner mistakes to mention in the tutorial
 
 ### Missing `\maketitle`
 Students often define a title but forget to print it.
@@ -533,7 +612,7 @@ Characters such as `_`, `%`, and `&` have special meanings in LaTeX and may need
 
 ---
 
-## 15. Final recap slide or closing summary
+## 16. Final recap slide or closing summary
 
 End the session by reinforcing the core workflow:
 
@@ -548,7 +627,7 @@ This progression helps learners understand that LaTeX documents are not written 
 
 ---
 
-## 16. Note on alignment with your uploaded template
+## 17. Note on alignment with your uploaded template
 
 Your uploaded `MCE_template.tex` is based on a much more specialised magazine template and includes class-specific commands such as custom title metadata, affiliations, and formatting rules. For a beginner tutorial, it is better to **start with the standard `article` class** and only later explain that publisher templates build on the same core ideas: preamble, title information, sections, references, figures, tables, and equations.
 
